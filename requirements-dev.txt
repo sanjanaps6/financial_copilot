@@ -1,0 +1,7 @@
+# ── LLM evaluation only (evaluate_llm.py) ─────────────────
+# Install with: pip install -r requirements-dev.txt
+ragas>=0.1.0
+datasets>=2.14.0
+langchain-ollama>=0.1.0
+pytest>=8.0.0
+httpx>=0.27.0             # FastAPI TestClient for API tests

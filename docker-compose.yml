@@ -1,0 +1,31 @@
+# One command to run the whole system:  docker compose up --build
+services:
+  api:
+    build:
+      context: .                     # build context = project root (needs modules/)
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"                  # host:container
+    environment:
+      - DATABASE_URL=sqlite:////data/financial_copilot.db
+      - JWT_SECRET=change-me-in-production
+      # the API reaches Ollama running on your host machine:
+      - OLLAMA_BASE=http://host.docker.internal:11434
+    volumes:
+      - fc_data:/data                # persist the database
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the container reach the host
+
+  client:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE=http://api:8000     # reach the API by its service name
+    depends_on:
+      - api
+
+volumes:
+  fc_data:                            # named volume for the SQLite DB

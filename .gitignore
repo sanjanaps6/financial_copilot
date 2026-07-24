@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+feedback.db
+anomaly_labeling_template.csv
+anomaly_eval_report.txt
+.rag_db/
+financial_copilot.db
+backend/financial_copilot.db

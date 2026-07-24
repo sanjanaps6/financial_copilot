@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.rag_db/
+*.db
+.git/
+.DS_Store
+tests/
+*.md
